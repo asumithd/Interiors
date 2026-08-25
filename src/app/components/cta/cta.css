@@ -1,0 +1,38 @@
+.cta {
+  position: relative;
+  padding-block: clamp(4.5rem, 10vw, 8rem);
+  background:
+    linear-gradient(rgba(20, 18, 15, 0.72), rgba(20, 18, 15, 0.72)),
+    url('https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=2000&auto=format&fit=crop')
+    center / cover no-repeat;
+}
+
+.cta__inner {
+  text-align: center;
+  color: #fff;
+}
+
+.cta__title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  font-weight: 600;
+  line-height: 1.16;
+  max-width: 22ch;
+  margin-inline: auto;
+}
+
+.cta__subtext {
+  margin-top: 1.2rem;
+  font-size: clamp(1rem, 2vw, 1.12rem);
+  color: rgba(255, 255, 255, 0.82);
+  max-width: 52ch;
+  margin-inline: auto;
+}
+
+.cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2.4rem;
+}

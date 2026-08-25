@@ -1,0 +1,53 @@
+:host {
+  position: fixed;
+  right: clamp(1rem, 3vw, 1.8rem);
+  bottom: clamp(1rem, 3vw, 1.8rem);
+  z-index: 1100;
+}
+
+.wa-fab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #1faa53;
+  color: #fff;
+  box-shadow: 0 12px 30px rgba(31, 170, 83, 0.4);
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.wa-fab:hover {
+  transform: translateY(-4px) scale(1.04);
+  background: #178c43;
+}
+
+.wa-fab:focus-visible {
+  outline: 2px solid var(--clr-accent);
+  outline-offset: 3px;
+}
+
+.wa-fab__tooltip {
+  position: absolute;
+  right: calc(100% + 14px);
+  top: 50%;
+  translate: 0 -50%;
+  white-space: nowrap;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--clr-text);
+  background: #fff;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  box-shadow: var(--shadow-card);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.wa-fab:hover .wa-fab__tooltip,
+.wa-fab:focus-visible .wa-fab__tooltip {
+  opacity: 1;
+}

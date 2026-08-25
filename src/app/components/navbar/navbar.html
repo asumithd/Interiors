@@ -1,0 +1,62 @@
+<header class="navbar" [class.navbar--scrolled]="scrolled() || menuOpen()">
+  <div class="container navbar__inner">
+    <a routerLink="/" fragment="home" class="navbar__brand" (click)="closeMenu()" aria-label="V4U Interiors — home">
+      <span class="navbar__logo">V4U</span>
+      <span class="navbar__brand-text">Interiors</span>
+    </a>
+
+    <nav class="navbar__links" aria-label="Primary">
+      @for (link of business.navLinks; track link.fragment) {
+        <a
+          class="navbar__link"
+          routerLink="/"
+          [fragment]="link.fragment"
+          (click)="closeMenu()"
+        >{{ link.label }}</a>
+      }
+    </nav>
+
+    <a
+      class="btn btn--primary navbar__cta"
+      [href]="waLink"
+      target="_blank"
+      rel="noopener"
+    >
+      <app-icon name="whatsapp" [size]="17" />
+      WhatsApp Us
+    </a>
+
+    <button
+      type="button"
+      class="navbar__toggle"
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="menuOpen()"
+      aria-controls="mobile-menu"
+      aria-label="Toggle navigation menu"
+    >
+      <app-icon [name]="menuOpen() ? 'close' : 'menu'" [size]="24" />
+    </button>
+  </div>
+
+  @if (menuOpen()) {
+    <div class="navbar__mobile" id="mobile-menu">
+      @for (link of business.navLinks; track link.fragment) {
+        <a
+          class="navbar__mobile-link"
+          routerLink="/"
+          [fragment]="link.fragment"
+          (click)="closeMenu()"
+        >{{ link.label }}</a>
+      }
+      <a
+        class="btn btn--whatsapp navbar__mobile-cta"
+        [href]="waLink"
+        target="_blank"
+        rel="noopener"
+      >
+        <app-icon name="whatsapp" [size]="18" />
+        WhatsApp Us
+      </a>
+    </div>
+  }
+</header>

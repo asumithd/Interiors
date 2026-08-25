@@ -1,0 +1,19 @@
+<section class="section section--surface process" id="process">
+  <div class="container">
+    <div class="section-head section-head--center" appReveal>
+      <p class="eyebrow">Our Process</p>
+      <h2 class="section-title">From Vision to Reality in Four Steps</h2>
+    </div>
+
+    <ol class="process__timeline">
+      @for (step of business.processSteps; track step.number; let i = $index) {
+        <li class="process-step" appReveal [revealDelay]="i * 110">
+          <span class="process-step__number">{{ step.number }}</span>
+          <span class="process-step__line" aria-hidden="true"></span>
+          <h3 class="process-step__title">{{ step.title }}</h3>
+          <p class="process-step__desc">{{ step.description }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

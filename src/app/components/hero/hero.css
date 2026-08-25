@@ -1,0 +1,143 @@
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    rgba(20, 18, 15, 0.82) 0%,
+    rgba(20, 18, 15, 0.55) 48%,
+    rgba(20, 18, 15, 0.28) 100%
+  );
+}
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+  color: #fff;
+  padding-block: calc(var(--nav-h) + 3rem) 5rem;
+  max-width: min(1180px, 92%);
+}
+
+.hero__kicker {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--clr-accent);
+  margin-bottom: 1.4rem;
+  animation: hero-up 0.9s ease both;
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.5rem, 6.5vw, 4.6rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  max-width: 17ch;
+  animation: hero-up 0.9s ease 0.12s both;
+}
+
+.hero__subtitle {
+  margin-top: 1.5rem;
+  font-size: clamp(1rem, 2vw, 1.18rem);
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 52ch;
+  animation: hero-up 0.9s ease 0.24s both;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2.4rem;
+  animation: hero-up 0.9s ease 0.36s both;
+}
+
+.hero__trust {
+  margin-top: 2.6rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  animation: hero-up 0.9s ease 0.48s both;
+}
+
+@keyframes hero-up {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Scroll indicator */
+.hero__scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 2rem;
+  translate: -50% 0;
+  z-index: 1;
+  width: 26px;
+  height: 44px;
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  border-radius: 999px;
+  display: flex;
+  justify-content: center;
+  padding-top: 7px;
+  transition: border-color 0.25s ease;
+}
+
+.hero__scroll:hover {
+  border-color: #fff;
+}
+
+.hero__scroll span {
+  width: 3px;
+  height: 9px;
+  border-radius: 999px;
+  background: #fff;
+  animation: scroll-hint 1.8s ease-in-out infinite;
+}
+
+@keyframes scroll-hint {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  55% {
+    transform: translateY(11px);
+    opacity: 0.25;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero__actions .btn {
+    flex: 1 1 100%;
+  }
+
+  .hero__scroll {
+    display: none;
+  }
+}

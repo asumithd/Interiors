@@ -1,0 +1,24 @@
+<section class="section section--dark why" id="why-us">
+  <div class="container">
+    <div class="section-head section-head--center" appReveal>
+      <p class="eyebrow">Why Choose Us</p>
+      <h2 class="section-title">Why Choose V4U Interiors?</h2>
+      <p class="section-sub">
+        A design partner you can trust — from the first conversation to the final
+        handover.
+      </p>
+    </div>
+
+    <div class="why__grid">
+      @for (benefit of business.benefits; track benefit.title; let i = $index) {
+        <article class="benefit-card" appReveal [revealDelay]="(i % 4) * 90">
+          <span class="benefit-card__icon">
+            <app-icon [name]="benefit.icon" [size]="24" />
+          </span>
+          <h3 class="benefit-card__title">{{ benefit.title }}</h3>
+          <p class="benefit-card__desc">{{ benefit.description }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>

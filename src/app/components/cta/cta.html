@@ -1,0 +1,15 @@
+<section class="cta" appReveal>
+  <div class="container cta__inner">
+    <h2 class="cta__title">{{ business.ctaHeading }}</h2>
+    <p class="cta__subtext">{{ business.ctaSubtext }}</p>
+    <div class="cta__actions">
+      <a class="btn btn--primary" routerLink="/" fragment="contact">
+        Get a Free Consultation
+      </a>
+      <a class="btn btn--light-outline" [href]="waLink" target="_blank" rel="noopener">
+        <app-icon name="whatsapp" [size]="17" />
+        WhatsApp Us
+      </a>
+    </div>
+  </div>
+</section>

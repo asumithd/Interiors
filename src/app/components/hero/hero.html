@@ -1,0 +1,43 @@
+<section class="hero" id="home">
+  <img
+    class="hero__bg"
+    [src]="business.heroImage"
+    [alt]="business.heroImageAlt"
+    fetchpriority="high"
+    decoding="async"
+  />
+  <div class="hero__overlay" aria-hidden="true"></div>
+
+  <div class="container hero__content">
+    <p class="hero__kicker">Interior Design Studio — {{ business.city }}</p>
+    <h1 class="hero__title">{{ business.tagline }}</h1>
+    <p class="hero__subtitle">{{ business.subTagline }}</p>
+
+    <div class="hero__actions">
+      <a class="btn btn--primary" routerLink="/" fragment="projects">
+        View Our Projects
+        <app-icon name="arrow-right" [size]="17" />
+      </a>
+      <a
+        class="btn btn--light-outline"
+        [href]="waLink"
+        target="_blank"
+        rel="noopener"
+      >
+        <app-icon name="whatsapp" [size]="17" />
+        WhatsApp Us
+      </a>
+    </div>
+
+    <p class="hero__trust">{{ business.trustLine }}</p>
+  </div>
+
+  <a
+    class="hero__scroll"
+    routerLink="/"
+    fragment="about"
+    aria-label="Scroll to about section"
+  >
+    <span></span>
+  </a>
+</section>

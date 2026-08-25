@@ -1,0 +1,40 @@
+<section class="section services" id="services">
+  <div class="container">
+    <div class="section-head section-head--center" appReveal>
+      <p class="eyebrow">Our Services</p>
+      <h2 class="section-title">What We Design For You</h2>
+      <p class="section-sub">
+        From a single room to a complete turnkey project — tailored interior
+        solutions for every kind of space.
+      </p>
+    </div>
+
+    <div class="services__grid">
+      @for (service of business.services; track service.title; let i = $index) {
+        <article class="service-card" appReveal [revealDelay]="(i % 3) * 90">
+          <div class="service-card__media">
+            <img
+              [src]="service.image"
+              [alt]="service.alt"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="service-card__body">
+            <h3 class="service-card__title">{{ service.title }}</h3>
+            <p class="service-card__desc">{{ service.description }}</p>
+            <a
+              class="service-card__link"
+              routerLink="/"
+              fragment="contact"
+              [attr.aria-label]="'Explore ' + service.title"
+            >
+              Explore
+              <app-icon name="arrow-right" [size]="15" />
+            </a>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

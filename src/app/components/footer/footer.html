@@ -1,0 +1,67 @@
+<footer class="footer" id="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <a routerLink="/" fragment="home" class="footer__logo" aria-label="V4U Interiors — home">
+        V4U <span>Interiors</span>
+      </a>
+      <p class="footer__tagline">{{ business.name }} — {{ business.address }}</p>
+      <p class="footer__blurb">
+        Premium interior design studio crafting elegant, functional spaces across
+        Tirunelveli and South Tamil Nadu.
+      </p>
+    </div>
+
+    <nav class="footer__col" aria-label="Quick links">
+      <h3 class="footer__title">Quick Links</h3>
+      <ul>
+        @for (link of business.navLinks; track link.fragment) {
+          <li>
+            <a [routerLink]="['/']" [fragment]="link.fragment">{{ link.label }}</a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <div class="footer__col">
+      <h3 class="footer__title">Contact</h3>
+      <ul>
+        <li>{{ business.address }}</li>
+        <li><a [href]="business.phoneHref">{{ business.phoneDisplay }}</a></li>
+        <li><a [href]="'mailto:' + business.email">{{ business.email }}</a></li>
+      </ul>
+    </div>
+
+    <div class="footer__col">
+      <h3 class="footer__title">Follow Us</h3>
+      <ul class="footer__socials">
+        @for (social of business.socials; track social.label) {
+          <li>
+            <a
+              class="footer__social"
+              [href]="social.url"
+              target="_blank"
+              rel="noopener"
+              [attr.aria-label]="social.label"
+            >
+              <app-icon [name]="social.icon" [size]="18" />
+            </a>
+          </li>
+        }
+      </ul>
+      <a
+        class="btn btn--whatsapp footer__wa"
+        [href]="waLink"
+        target="_blank"
+        rel="noopener"
+      >
+        <app-icon name="whatsapp" [size]="16" />
+        Chat on WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <div class="container footer__bottom">
+    <p>&copy; 2026 {{ business.name }}. All Rights Reserved.</p>
+    <p class="footer__demo-note">Demo website — content shown is illustrative placeholder material.</p>
+  </div>
+</footer>

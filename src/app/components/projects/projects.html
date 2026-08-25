@@ -1,0 +1,76 @@
+<section class="section section--surface projects" id="projects">
+  <div class="container">
+    <div class="projects__head" appReveal>
+      <div class="section-head">
+        <p class="eyebrow">Our Portfolio</p>
+        <h2 class="section-title">Spaces We Have Crafted</h2>
+        <p class="section-sub">
+          A glimpse of our design language across homes, villas, apartments and
+          commercial spaces.
+        </p>
+      </div>
+      <span class="demo-tag projects__demo-tag">Demo Projects</span>
+    </div>
+
+    <div class="projects__filters" role="tablist" aria-label="Filter projects by category" appReveal>
+      @for (category of business.projectCategories; track category) {
+        <button
+          type="button"
+          class="filter-btn"
+          role="tab"
+          [class.filter-btn--active]="activeCategory() === category"
+          [attr.aria-selected]="activeCategory() === category"
+          (click)="setCategory(category)"
+        >
+          {{ category }}
+        </button>
+      }
+    </div>
+
+    <div class="projects__grid">
+      @for (project of filteredProjects(); track project.name; let i = $index) {
+        <article
+          class="project-card"
+          [class.project-card--tall]="project.tall && activeCategory() === 'All'"
+        >
+          <div class="project-card__media">
+            <img
+              [src]="project.image"
+              [alt]="project.alt"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="project-card__overlay">
+              <span class="project-card__category">{{ project.category }}</span>
+              <span class="project-card__location">
+                <app-icon name="pin" [size]="14" />
+                {{ project.location }}
+              </span>
+            </div>
+          </div>
+          <div class="project-card__body">
+            <h3 class="project-card__name">{{ project.name }}</h3>
+            <p class="project-card__meta">{{ project.location }} · {{ project.category }}</p>
+          </div>
+        </article>
+      }
+    </div>
+
+    <p class="projects__note">
+      Images shown are royalty-free placeholders. Your actual project photos will
+      replace these in the final website.
+    </p>
+
+    <div class="projects__cta" appReveal>
+      <a
+        class="btn btn--outline"
+        [href]="waLink"
+        target="_blank"
+        rel="noopener"
+      >
+        Discuss Your Project
+        <app-icon name="arrow-right" [size]="16" />
+      </a>
+    </div>
+  </div>
+</section>

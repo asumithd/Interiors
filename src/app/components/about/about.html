@@ -1,0 +1,46 @@
+<section class="section section--surface about" id="about">
+  <div class="container about__grid">
+    <div class="about__media" appReveal>
+      <img
+        [src]="business.aboutImage"
+        [alt]="business.aboutImageAlt"
+        loading="lazy"
+        decoding="async"
+      />
+      <div class="about__badge" aria-hidden="true">
+        <span class="about__badge-title">{{ business.city }}</span>
+        <span class="about__badge-sub">Design Studio</span>
+      </div>
+    </div>
+
+    <div class="about__body">
+      <div class="section-head">
+        <p class="eyebrow">About Us</p>
+        <h2 class="section-title">{{ business.aboutHeading }}</h2>
+      </div>
+      <p class="about__text" appReveal>{{ business.aboutText }}</p>
+
+      <ul class="about__points" appReveal [revealDelay]="100">
+        @for (point of aboutPoints; track point) {
+          <li>
+            <app-icon name="check" [size]="16" />
+            {{ point }}
+          </li>
+        }
+      </ul>
+
+      <div class="about__stats" appReveal [revealDelay]="180">
+        @for (stat of business.stats; track stat.label; let i = $index) {
+          <article class="stat-card">
+            <span class="stat-card__value">{{ stat.value }}</span>
+            <span class="stat-card__label">{{ stat.label }}</span>
+          </article>
+        }
+      </div>
+      <p class="about__demo-note">
+        <span class="demo-tag">Demo Content</span>
+        Figures above are placeholders for preview purposes only.
+      </p>
+    </div>
+  </div>
+</section>
